@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetShop Amigo Fiel — Banho, Tosa & Vet Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER: TÍTULOS E ABAS DE NAVEGAÇÃO NA MESMA LINHA -->
+    <header>
+        <div class="container nav-wrap">
+            <a href="#inicio" class="brand" onclick="navegarPara('inicio'); return false;">
+                <div class="brand-icon">
+                    <i data-lucide="paw-print" style="width:20px; height:20px;"></i>
+                </div>
+                <div class="brand-text">
+                    <strong>PetShop Amigo Fiel</strong>
+                    <span>Banho, Tosa & Veterinária</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="desktopNav">
+                <a href="#inicio" data-target="inicio" class="active" onclick="navegarPara('inicio'); return false;">Início</a>
+                <a href="#sobre" data-target="sobre" onclick="navegarPara('sobre'); return false;">Sobre o PetShop</a>
+                <a href="#servicos" data-target="servicos" onclick="navegarPara('servicos'); return false;">Serviços</a>
+                <a href="#espaco" data-target="espaco" onclick="navegarPara('espaco'); return false;">Nosso Espaço</a>
+                <a href="#depoimentos" data-target="depoimentos" onclick="navegarPara('depoimentos'); return false;">Depoimentos</a>
+                <a href="#agendamento" data-target="agendamento" onclick="navegarPara('agendamento'); return false;">Agendamento</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#agendamento" class="btn-whatsapp-nav interactive-btn" onclick="navegarPara('agendamento'); return false;">
+                    <i data-lucide="calendar-check" style="width:17px; height:17px;"></i>
+                    <span>Agendar Banho</span>
+                </a>
+                <button class="mobile-menu-btn interactive-btn" onclick="toggleMobileMenu()" aria-label="Abrir menu">
+                    <svg width="24" height="20" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="24" height="3.2" rx="1.6" fill="currentColor"/>
+                        <rect y="8.4" width="24" height="3.2" rx="1.6" fill="currentColor"/>
+                        <rect y="16.8" width="24" height="3.2" rx="1.6" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENU MOBILE (GAVETA COM ABAS ESTILIZADAS, SOMBRAS, UNDERLINE E FEEDBACK TÁTIL) -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <a href="#inicio" onclick="navegarPara('inicio'); toggleMobileMenu(); return false;">Início <i data-lucide="chevron-right" style="width:16px;height:16px;opacity:0.6;"></i></a>
+        <a href="#sobre" onclick="navegarPara('sobre'); toggleMobileMenu(); return false;">Sobre o PetShop <i data-lucide="chevron-right" style="width:16px;height:16px;opacity:0.6;"></i></a>
+        <a href="#servicos" onclick="navegarPara('servicos'); toggleMobileMenu(); return false;">Serviços <i data-lucide="chevron-right" style="width:16px;height:16px;opacity:0.6;"></i></a>
+        <a href="#espaco" onclick="navegarPara('espaco'); toggleMobileMenu(); return false;">Nosso Espaço <i data-lucide="chevron-right" style="width:16px;height:16px;opacity:0.6;"></i></a>
+        <a href="#depoimentos" onclick="navegarPara('depoimentos'); toggleMobileMenu(); return false;">Depoimentos <i data-lucide="chevron-right" style="width:16px;height:16px;opacity:0.6;"></i></a>
+        <a href="#agendamento" onclick="navegarPara('agendamento'); toggleMobileMenu(); return false;">Agendamento <i data-lucide="chevron-right" style="width:16px;height:16px;opacity:0.6;"></i></a>
+    </div>
+
+    <!-- HERO COM VÍDEO DE FUNDO -->
+    <section id="inicio" class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-cute-dog-playing-in-the-park-41586-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">
+                    <i data-lucide="heart" style="width:15px; height:15px;"></i>
+                    <span>Amor, Cuidado e Carinho para seu Pet</span>
+                </div>
+                <h1>O melhor refúgio de <em>bem-estar</em> e beleza para o seu melhor amigo.</h1>
+                <p>No <strong>PetShop Amigo Fiel</strong>, oferecemos banho e tosa especializados, atendimento veterinário de confiança e produtos selecionados para cães e gatos.</p>
+                <div class="hero-actions">
+                    <a href="#agendamento" class="btn-primary interactive-btn" onclick="navegarPara('agendamento'); return false;">
+                        <i data-lucide="message-circle" style="width:18px; height:18px;"></i>
+                        Agendar pelo WhatsApp
+                    </a>
+                    <a href="#servicos" class="btn-secondary interactive-btn" onclick="verTodosServicos(true)">
+                        Ver Nossos Serviços
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-portrait-box">
+                <div class="portrait-frame">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=85" alt="Cachorro feliz no banho e tosa">
+                </div>
+                <div class="floating-badge">
+                    <i data-lucide="award" style="width:24px; height:24px; color:var(--terracotta);"></i>
+                    <div>
+                        <strong style="display:block; font-size:0.88rem; color:var(--primary-deep);">Equipe Especializada</strong>
+                        <span style="font-size:0.78rem; color:var(--text-muted);">Profissionais certificados com carinho</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE O PETSHOP -->
+    <section id="sobre" class="section about-section reveal">
+        <div class="container about-grid">
+            <div class="about-img-wrap">
+                <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=85" alt="Atendimento carinhoso com pets">
+            </div>
+            <div>
+                <span class="section-tag">Sobre o PetShop</span>
+                <h2 class="section-title">Dedicados à saúde, alegria e conforto do seu pet</h2>
+                <p style="color:var(--text-muted); margin-bottom:14px; margin-top:14px;">Fundado com paixão pelos animais, o <strong>PetShop Amigo Fiel</strong> é referência em qualidade de atendimento e segurança. Cada pet é tratado como membro da nossa própria família.</p>
+                <p style="color:var(--text-muted); margin-bottom:20px;">Contamos com estrutura moderna, cosméticos hipoalergênicos de alto padrão e ambiente climatizado para garantir zero estresse durante o procedimento.</p>
+
+                <div class="company-badges">
+                    <span class="company-badge"><i data-lucide="shield-check" style="width:16px; height:16px;"></i> Produtos Hipoalergênicos</span>
+                    <span class="company-badge"><i data-lucide="sparkles" style="width:16px; height:16px;"></i> Banho com Água Quente</span>
+                    <span class="company-badge"><i data-lucide="heart-handshake" style="width:16px; height:16px;"></i> Atendimento com Carinho</span>
+                </div>
+
+                <div class="pillars-list">
+                    <div class="pillar-item">
+                        <i data-lucide="check-circle" style="width:20px; height:20px;"></i>
+                        <div>
+                            <strong>Ambiente Seguro</strong>
+                            <span>Monitores e total transparência</span>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <i data-lucide="clock" style="width:20px; height:20px;"></i>
+                        <div>
+                            <strong>Pontualidade</strong>
+                            <span>Respeito ao horário agendado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#agendamento" class="btn-primary interactive-btn" style="margin-top:10px;" onclick="navegarPara('agendamento'); return false;">
+                    Agendar Horário Agora <i data-lucide="arrow-right" style="width:17px; height:17px;"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="section reveal">
+        <div class="container">
+            <div class="section-header-inline">
+                <div>
+                    <span class="section-tag">Nossos Cuidados</span>
+                    <h2 class="section-title">Serviços em Destaque</h2>
+                    <p class="section-desc">Conheça nossos pacotes de banho, tosa, estética e cuidados veterinários essenciais.</p>
+                </div>
+
+                <button id="btnVerTodos" class="btn-view-all interactive-btn" onclick="verTodosServicos()">
+                    <i data-lucide="grid" style="width:17px; height:17px;"></i>
+                    <span id="btnVerTodosText">Ver todos (6)</span>
+                </button>
+            </div>
+
+            <!-- FILTROS DE SERVIÇOS -->
+            <div class="filter-bar" id="filterBar" style="display:none;">
+                <button class="filter-pill active interactive-btn" onclick="filtrarServicos('Todos', this)">Todos os Serviços</button>
+                <button class="filter-pill interactive-btn" onclick="filtrarServicos('Banho e Tosa', this)">Banho e Tosa</button>
+                <button class="filter-pill interactive-btn" onclick="filtrarServicos('Saúde', this)">Saúde & Vet</button>
+                <button class="filter-pill interactive-btn" onclick="filtrarServicos('Estética', this)">Estética Especial</button>
+            </div>
+
+            <div class="procedures-grid" id="proceduresGrid"></div>
+        </div>
+    </section>
+
+    <!-- CARROSSEL DO ESPAÇO -->
+    <section id="espaco" class="section clinic-section reveal">
+        <div class="container">
+            <div class="section-header-center">
+                <span class="section-tag">Infraestrutura</span>
+                <h2 class="section-title">Conheça Nosso Espaço</h2>
+                <p class="section-desc">Salas de banho espaçosas, hotelzinho confortável e consultório veterinário equipado para seu pet.</p>
+            </div>
+
+            <div class="carousel-wrapper">
+                <div class="carousel-track" id="clinicTrack">
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1200&q=85" alt="Espaço de Banho e Tosa">
+                        <div class="slide-caption">
+                            <strong>Área de Banho & Hidratação</strong>
+                            <span>Baterias de banho com água aquecida e secagem profissional humanizada.</span>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=1200&q=85" alt="Recepção e PetShop">
+                        <div class="slide-caption">
+                            <strong>Loja & Recepção Acolhedora</strong>
+                            <span>Brinquedos, petiscos naturais e acessórios selecionados com carinho.</span>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1200&q=85" alt="Consultório Veterinário">
+                        <div class="slide-caption">
+                            <strong>Consultório Veterinário Preventivo</strong>
+                            <span>Avaliação clínica, vacinação e suporte integral à saúde do seu pet.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-nav carousel-prev interactive-btn" onclick="moveClinicSlide(-1)" aria-label="Slide anterior">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <button class="carousel-nav carousel-next interactive-btn" onclick="moveClinicSlide(1)" aria-label="Próximo slide">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos" class="section reveal">
+        <div class="container">
+            <div class="section-header-center">
+                <span class="section-tag">Clientes Felizes</span>
+                <h2 class="section-title">O Que Dizem os Tutores</h2>
+                <p class="section-desc">Histórias reais de quem confia no cuidado e carinho do PetShop Amigo Fiel.</p>
+            </div>
+
+            <div class="feedback-grid">
+                <div class="feedback-card">
+                    <div>
+                        <i data-lucide="quote" class="quote-icon" style="width:28px; height:28px;"></i>
+                        <p>"O Thor ama vir aqui! Ele sai cheiroso, com o pelo super macio e nem fica estressado. O atendimento da equipe é impecável e muito carinhoso."</p>
+                    </div>
+                    <div class="patient-meta">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Tutora Camila" class="patient-avatar-shadow">
+                        <div>
+                            <strong>Camila & Thor (Golden Retriever)</strong>
+                            <small>Banho Completo & Tosa Higiênica</small>
+                        </div>
+                    </div>
+                </div>
+
+<div class="feedback-card">
+                    <div>
+                        <i data-lucide="quote" class="quote-icon" style="width:28px; height:28px;"></i>
+                        <p>"Agendar pelo site e WhatsApp é super prático. Levo minha gatinha para consulta e banho a seco e sempre sou muito bem atendido. Recomendo demais!"</p>
+                    </div>
+                    <div class="patient-meta">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Tutor Bruno" class="patient-avatar-shadow">
+                        <div>
+                            <strong>Bruno & Luna (Gata Persa)</strong>
+                            <small>Consulta Veterinária & Higiene</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feedback-card">
+                    <div>
+                        <i data-lucide="quote" class="quote-icon" style="width:28px; height:28px;"></i>
+                        <p>"Ambiente limpo, cheiroso e profissionais que realmente amam animais. A tosa breed ficou perfeita na minha Poodle. Nota 10!"</p>
+                    </div>
+                    <div class="patient-meta">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Tutora Renata" class="patient-avatar-shadow">
+                        <div>
+                            <strong>Renata & Mel (Poodle)</strong>
+                            <small>Tosa Estilizada & Hidratação</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AGENDAMENTO -->
+    <section id="agendamento" class="section reveal">
+        <div class="container">
+            <div class="booking-box">
+                <div class="booking-info">
+                    <span class="section-tag">Agendamento Rápido</span>
+                    <h2>Agende pelo WhatsApp</h2>
+                    <p>Selecione o serviço e o horário desejado. Nossa equipe confirmará seu atendimento rapidamente pelo WhatsApp.</p>
+
+                    <div class="contact-detail">
+                        <i data-lucide="map-pin" style="width:19px; height:19px;"></i>
+                        <span><strong>Endereço:</strong> Rua dos Animais, 420 — Centro, Paranaguá/PR</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i data-lucide="clock" style="width:19px; height:19px;"></i>
+                        <span><strong>Horário:</strong> Segunda a Sábado, das 08h às 19h</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i data-lucide="phone" style="width:19px; height:19px;"></i>
+                        <span><strong>WhatsApp:</strong> (41) 98888-1234 • contato@amigofielpet.com.br</span>
+                    </div>
+                </div>
+
+                <form onsubmit="enviarAgendamentoWhatsApp(event)">
+                    <div class="form-group">
+                        <label for="pacNome">Nome do Tutor e do Pet</label>
+                        <input type="text" id="pacNome" required placeholder="Ex: Ana e o cão Bidu">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pacProcedimento">Serviço Desejado</label>
+                            <select id="pacProcedimento">
+                                <option value="Banho Completo (Cães e Gatos)">Banho Completo (Cães e Gatos)</option>
+                                <option value="Banho e Tosa Completa">Banho e Tosa Completa</option>
+                                <option value="Hidratação e Spa Pelos">Hidratação e Spa Pelos</option>
+                                <option value="Consulta Veterinária Preventiva">Consulta Veterinária Preventiva</option>
+                                <option value="Pacote Higiênico Mensal">Pacote Higiênico Mensal</option>
+                                <option value="Tosa Terapêutica">Tosa Terapêutica</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pacPorte">Porte do Pet</label>
+                            <select id="pacPorte">
+                                <option value="Porte Pequeno (até 10kg)">Porte Pequeno (até 10kg)</option>
+                                <option value="Porte Médio (10kg a 25kg)">Porte Médio (10kg a 25kg)</option>
+                                <option value="Porte Grande (acima de 25kg)">Porte Grande (acima de 25kg)</option>
+                                <option value="Gato / Felino">Gato / Felino</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pacTurno">Preferência de Dia e Período</label>
+                        <input type="text" id="pacTurno" required placeholder="Ex: Sábado pela manhã">
+                    </div>
+
+                    <button type="submit" class="btn-primary interactive-btn" style="width:100%; justify-content:center; background:#25D366; box-shadow: 0 12px 28px rgba(37, 211, 102, 0.34);">
+                        <i data-lucide="message-circle" style="width:19px; height:19px;"></i>
+                        Confirmar Agendamento no WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>PetShop Amigo Fiel</h4>
+                    <p style="font-size:0.9rem; color:#CBD5CE; margin-bottom:14px;">Cuidando com amor e dedicação de quem enche sua vida de alegria todos os dias.</p>
+                    <p style="font-size:0.82rem; color:#A5B5AC;">CNPJ: 42.193.810/0001-99<br>Responsável Técnico: Dr. Marcos Vinicius • CRMV 08/9921</p>
+                </div>
+
+                <div>
+                    <h4>Navegação Rápida</h4>
+                    <ul>
+                        <li><a href="#inicio" onclick="navegarPara('inicio'); return false;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Início</a></li>
+                        <li><a href="#sobre" onclick="navegarPara('sobre'); return false;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Sobre o PetShop</a></li>
+                        <li><a href="#servicos" onclick="verTodosServicos(true)"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Todos os Serviços</a></li>
+                        <li><a href="#espaco" onclick="navegarPara('espaco'); return false;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Nosso Espaço</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Atendimento</h4>
+                    <ul>
+                        <li><a href="#depoimentos" onclick="navegarPara('depoimentos'); return false;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Depoimentos</a></li>
+                        <li><a href="#agendamento" onclick="navegarPara('agendamento'); return false;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Agendar Banho</a></li>
+                        <li><a href="https://wa.me/5541988881234" target="_blank" rel="noopener"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> WhatsApp Direto</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Contato & Localização</h4>
+                    <p style="font-size:0.88rem; color:#CBD5CE; margin-bottom:8px;">Rua dos Animais, 420 — Centro<br>Paranaguá — PR, CEP 83200-000</p>
+                    <p style="font-size:0.88rem; color:#CBD5CE; margin-bottom:8px;">Tel / WhatsApp: (41) 98888-1234</p>
+                    <p style="font-size:0.88rem; color:#CBD5CE;">E-mail: contato@amigofielpet.com.br</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 PetShop Amigo Fiel Ltda. — Todos os direitos reservados.</span>
+                <span>Serviços veterinários e de estética animal em conformidade com as normas vigentes.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
